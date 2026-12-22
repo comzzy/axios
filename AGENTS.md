@@ -21,10 +21,11 @@ This file is the canonical contributor guide for both human and AI agents workin
 ## Commands
 
 - Build published artifacts: `npm run build` (`gulp clear` deletes `dist/`, then Rollup writes browser ESM/UMD/CJS and Node CJS bundles).
-- Lint source only: `npm run lint`; focused lint: `npx eslint lib/path/to/file.js`.
-- Unit tests: `npm run test:vitest:unit`; focused unit test: `npm run test:vitest:unit -- tests/unit/path.test.js`.
+- Lint source only: `npm run lint:check`; focused lint: `npx eslint lib/path/to/file.js`.
+- Unit tests: `npm run test:unit`; focused unit test: `npm run test:vitest:unit -- tests/unit/path.test.js`.
 - Browser tests need Playwright installed first (`npx playwright install` locally; CI uses `npx playwright install --with-deps`); run `npm run test:vitest:browser:headless` for CI parity.
 - Smoke/module compatibility suites test the packed package, not the source tree: run `npm run build`, `npm pack`, install the tarball into the relevant `tests/smoke/*` or `tests/module/*` package, then run that suite's npm script.
+- Release: `npm publish` (maintainers only)
 - CI order is install -> lint -> build -> Playwright install -> unit -> browser headless -> pack -> CJS/ESM module and smoke tests -> Bun/Deno smoke tests.
 
 ## Package Shape
